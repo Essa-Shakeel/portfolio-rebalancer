@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Full rebalance mode sells overweight holdings and buys underweight ones to hit your targets",
+    "New cash only mode never sells and fills the most underweight holding first",
+    "Whole-unit trades that land each holding within one unit of its target",
+    "Shows weights now and after trades, drift, and cash left over",
+    "Warns when target percentages do not add up to 100"
+  ],
+  "how": "Total value is holdings plus new cash. A holding's target value is `target % x total`, and the trade is the gap to that value. Full mode sells first, then buys with the proceeds. Whole-unit sells round up and buys round down, so every trade is affordable and lands within one unit.",
+  "topics": ["portfolio-rebalancing", "asset-allocation", "investing", "etf", "personal-finance"]
+}

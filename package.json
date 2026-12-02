@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-rebalancer",
+  "version": "1.0.0",
+  "description": "Exact buy and sell orders to hit your target allocation, or a no-sell plan using new cash only.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/portfolio-rebalancer/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

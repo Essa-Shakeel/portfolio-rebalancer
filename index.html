@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" style="--accent:#7c3aed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Rebalancer · Free Open-Source Calculator</title>
+<meta name="description" content="Exact buy and sell orders to hit your target allocation, or a no-sell plan using new cash only.">
+<meta property="og:title" content="Portfolio Rebalancer">
+<meta property="og:description" content="Exact buy and sell orders to hit your target allocation, or a no-sell plan using new cash only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/portfolio-rebalancer/">
+<meta property="og:image" content="https://essa-shakeel.github.io/portfolio-rebalancer/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/portfolio-rebalancer/assets/og.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#34 · Investing</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/portfolio-rebalancer">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Portfolio Rebalancer</h1>
+    <p class="lead">Exact buy and sell orders to hit your target allocation, or a no-sell plan using new cash only.</p>
+  </section>
+
+  <div class="grid wide">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your holdings</h2>
+      <p class="muted">Units and price as of today, and the share of the portfolio you want in each fund. Targets should add up to 100%.</p>
+      <div id="holdings"></div>
+      <h2>The plan</h2>
+      <label class="field"><span>New cash ($)</span><input type="number" name="cash" value="1000" min="0" step="any"><small>Added to the portfolio before trades</small></label>
+      <label class="field"><span>Mode</span>
+        <select name="mode">
+          <option value="full" selected>Full rebalance: buy and sell to targets</option>
+          <option value="cash">New cash only: never sell</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="wholeUnits" checked><span>Whole units only</span></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Trades</h3>
+      <div id="trades"></div>
+      <h3>Weight now and after trades</h3>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Bar chart of each holding's weight now and its target weight"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>The total is your current holdings plus new cash. Each holding's target value is <code>target % x total</code>. The gap is that target minus the current value: a positive gap means underweight, a negative gap means overweight.</p>
+    <p><strong>Full rebalance</strong> sells overweight holdings first, then uses the cash from those sales and any new cash to buy underweight holdings, starting with the largest drift.</p>
+    <p><strong>New cash only</strong> never sells. New cash goes to the most underweight holding first, then the next, until the cash runs out. It is slower to correct large drifts but triggers no sales.</p>
+    <p>With whole units on, sells round up, so the proceeds cover the buys, and buys round down. Each holding lands within one unit of its target, and any cash left over is shown separately.</p>
+    <p>Limits: prices are the figures you enter, not live quotes. Trades ignore commissions, bid-ask spreads and tax on gains in non-registered accounts. Selling inside a taxable account may trigger capital gains, so check the ACB before you sell.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/portfolio-rebalancer">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
